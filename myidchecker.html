@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="apple-touch-icon" sizes="76x76" href="./assets/img/apple-icon.png" />
+    <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
+    <html lang="en" class="dark">
+    <title>MyIdChecker</title>
+    <!--     Fonts and icons     -->
+    <!-- <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" /> -->
+    <!-- Font Awesome Icons -->
+    <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+    <!-- Nucleo Icons -->
+    <link href="./assets/css/nucleo-icons.css" rel="stylesheet" />
+    <link href="./assets/css/nucleo-svg.css" rel="stylesheet" />
+    <link href="./assets/iziToast-master/dist/css/iziToast.css" rel="stylesheet" />
+    <!-- Popper -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <!-- Main Styling -->
+    <!-- <link href="./assets/bootstrap-5.2.3-dist/css/bootstrap.css" rel="stylesheet" /> -->
+    <!-- <link href="./assets/css/soft-ui-dashboard-tailwind.css?v=1.0.4" rel="stylesheet" /> -->
+    <!-- <link href="./assets/js/jquery-3.6.3.min.js" rel="stylesheet" /> -->
+    <script src="./assets/js/jquery-3.6.3.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
+
+
+    <style>
+        body {
+                font-family: 'Nunito', sans-serif;
+            }
+        .lds-roller {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .lds-roller div {
+            animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            transform-origin: 40px 40px;
+        }
+
+        .lds-roller div:after {
+            content: " ";
+            display: block;
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #cef;
+            margin: -4px 0 0 -4px;
+        }
+
+        .lds-roller div:nth-child(1) {
+            animation-delay: -0.036s;
+        }
+
+        .lds-roller div:nth-child(1):after {
+            top: 63px;
+            left: 63px;
+        }
+
+        .lds-roller div:nth-child(2) {
+            animation-delay: -0.072s;
+        }
+
+        .lds-roller div:nth-child(2):after {
+            top: 68px;
+            left: 56px;
+        }
+
+        .lds-roller div:nth-child(3) {
+            animation-delay: -0.108s;
+        }
+
+        .lds-roller div:nth-child(3):after {
+            top: 71px;
+            left: 48px;
+        }
+
+        .lds-roller div:nth-child(4) {
+            animation-delay: -0.144s;
+        }
+
+        .lds-roller div:nth-child(4):after {
+            top: 72px;
+            left: 40px;
+        }
+
+        .lds-roller div:nth-child(5) {
+            animation-delay: -0.18s;
+        }
+
+        .lds-roller div:nth-child(5):after {
+            top: 71px;
+            left: 32px;
+        }
+
+        .lds-roller div:nth-child(6) {
+            animation-delay: -0.216s;
+        }
+
+        .lds-roller div:nth-child(6):after {
+            top: 68px;
+            left: 24px;
+        }
+
+        .lds-roller div:nth-child(7) {
+            animation-delay: -0.252s;
+        }
+
+        .lds-roller div:nth-child(7):after {
+            top: 63px;
+            left: 17px;
+        }
+
+        .lds-roller div:nth-child(8) {
+            animation-delay: -0.288s;
+        }
+
+        .lds-roller div:nth-child(8):after {
+            top: 56px;
+            left: 12px;
+        }
+
+        @keyframes lds-roller {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body  style="background-image: url(assets/img/alwaysverify_bg.jpg); background-repeat: no-repeat;background-size: cover; background-position: center; background-attachment: fixed;" class="h-screen">
+
+
+
+<section class="">
+        <div class="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
+            <a href="#" class="flex items-center mb-6 text-2xl font-semibold text-gray-900 text-white">
+                <div class="rounded w-16 h-16 border-2 shadow shadow-slate-950 border-slate-800">
+                    <img src="assets/img/favicon.png">
+                </div>
+            </a>
+            <div class="w-full rounded-lg shadow border md:mt-0 sm:max-w-md xl:p-0 bg-gray-800 border-gray-700">
+                <div class="p-6 space-y-4 md:space-y-6 sm:p-8">
+                    <h1 class="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl text-white">
+                        Sign in to your account
+                    </h1>
+
+                    <form class="space-y-4 md:space-y-6" id="login_form" method="POST" role="form">
+                        <div>
+                            <label for="email" class="block mb-2 text-sm font-medium text-gray-900 text-white">Your
+                                email</label>
+                            <input type="email" name="email" id="email"
+                                class="bg-gray-50 border py-2 border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500"
+                                placeholder="your@email.com" required="">
+                        </div>
+                        <div>
+                            <label for="password"
+                                class="block mb-2 text-sm font-medium text-gray-900 text-white">Password</label>
+                            <input type="password" name="password" id="password" placeholder="••••••••"
+                                class="bg-gray-50 py-2 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500"
+                                required="">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-start">
+                                <div class="flex items-center h-5">
+                                    <input id="remember" aria-describedby="remember" type="checkbox"
+                                        class="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 bg-gray-700 border-gray-600 focus:ring-primary-600 ring-offset-gray-800">
+                                </div>
+                                <div class="ml-3 text-sm">
+                                    <label for="remember" class="text-gray-500 text-gray-300">Remember me</label>
+                                </div>
+                            </div>
+                            <a href="forgot_password" class="text-sm text-orange-700 font-bold hover:underline">Forgot
+                                password?</a>
+                        </div>
+                        <button type="submit"
+                            class="w-full text-white bg-primary-600 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium bg-slate-900 hover:bg-slate-950 rounded-lg text-sm px-5 py-2.5 text-center bg-primary-600 hover:bg-primary-700 focus:ring-primary-800 ">Sign
+                            in</button>
+
+                        <p class="text-sm font-light text-gray-500 text-gray-400">
+                            Don’t have an account yet? <a href="sign-up"
+                                class="text-orange-700 font-bold hover:underline">Sign up</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+</body>
+
+<style>
+    @keyframes scaling {
+        0% {
+            top: 0;
+        }
+
+        50% {
+            top: 100px;
+            animation-timing-function: ease-out;
+        }
+
+        100% {
+            top: 0;
+        }
+    }
+
+    .loader_img {
+        position: relative;
+        animation: scaling 1s infinite ease-in-out;
+
+
+    }
+
+    @keyframes show {
+        0% {
+            opacity: 0;
+            display: block;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes hide {
+        0% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+            display: none
+        }
+    }
+
+    .show {
+        animation: show .5s ease-in;
+
+    }
+
+    .hide {
+        animation: hide .5s ease-out;
+
+    }
+
+    img {
+        user-select: none;
+        -moz-user-select: none;
+        -webkit-user-drag: none;
+        -webkit-user-select: none;
+        -ms-user-select: none;
+    }
+</style>
+
+<div style="z-index: 999; position: fixed; top: 0; bottom: 0; left: 0; right: 0; transition: 1s;"
+    class="flex items-center justify-center h-full flex-wrap transition-all shadow-none duration-250 ease-soft-in rounded-2xl lg:flex-nowrap backdrop-blur bg-slate-900/5 shadow-blur loader">
+    <img style="width: 80px;" class="loader_img" src="./assets/img/alwaysverify-2.png" alt="">
+
+</div>
+<script>
+    $(document).bind("ajaxSend", () => {
+
+        $('.loader').fadeIn("slow")
+
+    }).bind("ajaxComplete", () => {
+
+        $('.loader').fadeOut("slow")
+
+    })
+
+    $(window).on('load', function () {
+
+        $('.loader').fadeOut("slow")
+
+    })
+</script><!-- plugin for scrollbar  -->
+<!-- <script src="assets/js/plugins/perfect-scrollbar.min.js" async></script> -->
+<!-- main script file  -->
+<!-- <script src="assets/js/soft-ui-dashboard-tailwind.js?v=1.0.4" async></script> -->
+<script src="./assets/iziToast-master/dist/js/iziToast.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('.lds-ellipsis').fadeOut('slow')
+        $('#login').prop('disabled', false)
+    })
+    $(document).on("submit", "#login_form", function (e) {
+        e.preventDefault()
+        // console.log('ajajajaj')
+        $('.msg').fadeOut('slow')
+        $('.lds-ellipsis').fadeIn('slow')
+        $('#login').prop('disabled', true)
+
+        var email = $("#email").val()
+        var password = $("#password").val()
+
+
+        $.ajax({
+            method: "POST",
+            dataType: 'json',
+            url: "main_includes/components/login.php",
+            data: $(this).serialize(),
+            success: function (response) {
+                console.log(response)
+                if (response.response_code == "00") {
+
+                    $('#login').prop('disabled', false)
+                    iziToast.show({
+                        title: 'Welcome',
+                        message: "Login Successfuly",
+                        color: "green",
+                        position: "topRight",
+                        balloon: true,
+                        onOpened: function () {
+                            document.location.href = response.uri
+
+                        }
+                    });
+
+                } else if (response.response_code == "02") {
+
+
+                    iziToast.show({
+                        title: 'Verify Your Email',
+                        message: "A verification message was sent to your email check your (Spam folder) if not found in Inbox",
+                        color: "yellow",
+                        position: "center",
+                        balloon: true
+                    });
+
+                } else {
+                    $('#login').prop('disabled', false)
+                    iziToast.show({
+                        title: 'Error',
+                        message: response.message,
+                        color: "red",
+                        position: "topRight",
+                        balloon: true
+                    });
+                    // $(".msg").html(`<div class='alert alert-danger alert-dismissible ' role='alert'>
+                    //     <button type='button' class='close' data-dismiss='alert' aria-label='Close'><span
+                    //     aria-hidden='true'>×</span>
+                    //     </button><strong></strong>
+                    //     ` + response.message + `
+                    //     </div>`)
+                }
+                $('.msg').fadeIn('slow')
+                $('.lds-ellipsis').fadeOut('slow')
+            },
+
+        })
+
+    })
+</script>
+
+</html>
